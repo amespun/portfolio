@@ -1387,7 +1387,7 @@ def ronda_page(nxt, nxt_override=None):
 
 
 # ---------- Allez: a workout app I design and build (hand-written) ----------
-ALLEZ_V = 3
+ALLEZ_V = 4
 ALLEZ = dict(slug='allez', title='Allez', alt='Allez on two iPhones on a black and volt background: the Today screen in dark mode and a set being logged in the session player')
 
 
@@ -1455,9 +1455,10 @@ def allez_page(nxt_html):
                      + fig('mockup-plan', 'Allez on two iPhones: the calendar of plans with done and skipped days, and the stretch picker filtered by section'),
         'product': fig('flows', 'Sticky-note board of everything you can do in Allez: plan, train, track, progress, check in and the exercise library, each with its steps', 1580)
                    + fig('mockup-session', 'Allez on two iPhones: logging a set of hip thrusts and the rest timer between sets')
-                   + fig('screens-progress', 'Allez on iPhone: weekly activity chart, strength progress per exercise with photos, and the check-in with weight and measures'),
+                   + fig('screens-progress', 'Allez on iPhone: weekly activity chart, strength going up per exercise, and before-and-after check-in photos side by side')
+                   + fig('notifications', 'An iPhone lock screen with three Allez notifications: did you train yesterday, today’s session, and the Sunday check-in; next to the Today screen they open'),
         'dark': fig('screens-dark', 'Allez in dark mode: the Today screen, the session player and the activity chart'),
-        'identity': fig('brand-guide', 'Allez brand guidelines: the A mark and allez wordmark on black and on volt, the app icon down to 16 px, the palette (Volt, Ink, Chalk, Coral, Sky), Archivo Expanded type, and the voice in Spanish and French', 1740)
+        'identity': fig('brand-guide', 'Allez brand guidelines: the A mark and allez wordmark on black and on volt, the app icon down to 16 px, the palette (Volt, Ink, Chalk, Coral, Sky), Archivo Expanded type, and the voice in English and French', 1740)
                     + fig('identity', 'Allez app icon, launch screen with the italic wordmark, and the Today screen in dark mode'),
     }
     body = ''.join(
