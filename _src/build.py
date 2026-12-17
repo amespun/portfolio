@@ -1387,7 +1387,7 @@ def ronda_page(nxt, nxt_override=None):
 
 
 # ---------- Allez: a workout app I design and build (hand-written) ----------
-ALLEZ_V = 4
+ALLEZ_V = 5
 ALLEZ = dict(slug='allez', title='Allez', alt='Allez on two iPhones on a black and volt background: the Today screen in dark mode and a set being logged in the session player')
 
 
