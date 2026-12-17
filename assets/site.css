@@ -899,3 +899,5 @@ html{overflow-x:clip}
 .ai-build__grid .ai-build__text p{margin-top:6px}
 .ai-build__grid .ai-build__stats{margin:16px 0 18px}
 @media (max-width:900px){.ai-build__grid{grid-template-columns:1fr}}
+.ai-build{background:var(--tile);border-radius:24px;padding:clamp(28px,5vw,48px)}
+.ai-build .ai-build__card,.ai-build .ai-build__card--allez{background:#fff}
