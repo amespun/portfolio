@@ -546,7 +546,7 @@ def home():
         </div>
       </a>
       <a class="ai-build__card ai-build__card--allez" href="studio/allez/">
-        <div class="ai-build__media"><img src="assets/allez/card-1600.webp?v=2" srcset="assets/allez/card-800.webp?v=2 800w, assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Allez on two iPhones: the Today screen and a set being logged" loading="lazy" decoding="async"></div>
+        <div class="ai-build__media"><img src="assets/allez/card-1600.webp?v=3" srcset="assets/allez/card-800.webp?v=3 800w, assets/allez/card-1600.webp?v=3 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Allez on an iPhone held in a home gym, showing the Today screen" loading="lazy" decoding="async"></div>
         <div class="ai-build__text">
           <b class="ai-build__name">Allez <span>Workout app</span></b>
           <p>A coach’s plan you can follow with one hand.</p>
@@ -695,7 +695,7 @@ STUDIO_GROUPS = [
 RONDA_CARD = f'''<a class="small" href="@@/studio/ronda/"><div class="media"><img src="@@/assets/ronda/card-800.webp?v=10" srcset="@@/assets/ronda/card-800.webp?v=10 800w, @@/assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Ronda recipe app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
-ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=2" srcset="@@/assets/allez/card-800.webp?v=2 800w, @@/assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
+ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=3" srcset="@@/assets/allez/card-800.webp?v=3 800w, @@/assets/allez/card-1600.webp?v=3 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
 def studio():
