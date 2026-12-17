@@ -904,3 +904,10 @@ html{overflow-x:clip}
 .earlier--wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .earlier--wide .small b{font-size:1.15rem}
 @media (max-width:600px){.earlier--wide{grid-template-columns:1fr}}
+.band.dark.h-bring .left p{color:rgb(255 255 255 / .72)}
+.band.dark.h-bring .left p strong{color:#fff}
+.band.dark.h-bring .words,.band.dark.h-bring .words li{border-color:rgb(255 255 255 / .16)}
+.band.dark.h-bring .words button{color:rgb(255 255 255 / .32)}
+.band.dark.h-bring .words li.on button{color:#fff}
+@media (hover:hover) and (pointer:fine){.band.dark.h-bring .words button:hover{color:rgb(255 255 255 / .6)}}
+.band.dark.h-bring .words button:focus-visible{outline-color:#fff}

@@ -557,7 +557,7 @@ def home():
     </div>
   </section>
 
-  <section class="band lav h-bring" aria-labelledby="h-bring-h">
+  <section class="band dark h-bring" aria-labelledby="h-bring-h">
     <div class="in">
       <div class="left">
         <h2 class="h2" id="h-bring-h">What I bring</h2>
