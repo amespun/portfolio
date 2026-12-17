@@ -692,10 +692,10 @@ STUDIO_GROUPS = [
 ]
 
 
-RONDA_CARD = f'''<a class="small" href="@@/studio/ronda/"><div class="media"><img src="@@/assets/ronda/card-800.webp?v=10" srcset="@@/assets/ronda/card-800.webp?v=10 800w, @@/assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Ronda recipe app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
+RONDA_CARD = f'''<a class="small" href="@@/studio/ronda/"><div class="media"><img src="@@/assets/ronda/card-800.webp?v=10" srcset="@@/assets/ronda/card-800.webp?v=10 800w, @@/assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Ronda recipe app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
-ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=2" srcset="@@/assets/allez/card-800.webp?v=2 800w, @@/assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
+ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=2" srcset="@@/assets/allez/card-800.webp?v=2 800w, @@/assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
 def studio():
@@ -712,7 +712,7 @@ def studio():
     groups = ''.join(f'''
   <section class="section studio-group" aria-labelledby="sg-{i}">
     <div class="sg-head"><h2 id="sg-{i}">{t}</h2><p>{d}</p></div>
-    <div class="earlier">{''.join(item(x) for x in xs)}</div>
+    <div class="earlier{' earlier--wide' if i == 0 else ''}">{''.join(item(x) for x in xs)}</div>
   </section>''' for i, (t, d, xs) in enumerate(STUDIO_GROUPS))
     return head('Studio · Aïda Martínez Espún', 'ämespun studio: freelance websites, branding and illustration by Aïda Martínez Espún.', '../') + nav('../', 'Studio') + f'''
 <main class="wrap" id="main">
