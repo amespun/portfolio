@@ -177,7 +177,7 @@ def brand(n, base='../'):
     k = TOOL_ICON.get(n)
     if not k: return ''
     ks = k if isinstance(k, tuple) else (k,)
-    return '<span class="bi">' + ''.join(f'<img src="{base}assets/brands/{x}.png" alt="" width="28" height="28" loading="lazy">' for x in ks) + '</span>'
+    return '<span class="bi">' + ''.join(f'<img src="{base}assets/brands/{x}.png?v=2" alt="" width="28" height="28" loading="lazy">' for x in ks) + '</span>'
 HOBBIES = [('Ice skating', 'My favourite way to switch off. I’m on the rink whenever I can.', 'skating'),
            ('Baking sourdough', 'Patience, testing and iterating, one loaf at a time. Not so different from design.', 'sourdough'),
            ('Learning Dutch', 'Ik leer Nederlands. I’m at A2 and a little better every week.', 'dutch')]
