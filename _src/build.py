@@ -668,7 +668,7 @@ def outside_work():
 
 
 STUDIO_GROUPS = [
-    ('Products I build with AI', 'Live, working apps I take from idea to launch <strong>on my own</strong>: strategy, UX and brand by me, every line of code written with AI. Not concepts, shipped products.', ['ronda']),
+    ('Products I build with AI', 'Live, working apps I take from idea to launch <strong>on my own</strong>: strategy, UX and brand by me, every line of code written with AI. Not concepts, shipped products.', ['ronda', 'allez']),
     ('Websites and UI', 'No-code websites and interfaces for small businesses, <strong>from the first sketch to launch</strong>.', ['branding-concierge-luxury', 'outweb-studio', 'ui-design']),
     ('Branding and print', 'Logos, identities and print, <strong>made to feel personal</strong>.', ['personal-branding', 'hairsalon-branding', 'branding-truffle', 'wedding-etsy', 'editorial-design']),
     ('Illustration and 3D', 'European illustrations I sell on <strong>Etsy</strong>, and interior visualisation.', ['illustrations', 'interior-design']),
@@ -678,11 +678,16 @@ STUDIO_GROUPS = [
 RONDA_CARD = f'''<a class="small" href="@@/studio/ronda/"><div class="media"><img src="@@/assets/ronda/card-800.webp?v=10" srcset="@@/assets/ronda/card-800.webp?v=10 800w, @@/assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Ronda recipe app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
+ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=1" srcset="@@/assets/allez/card-800.webp?v=1 800w, @@/assets/allez/card-1600.webp?v=1 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
+
+
 def studio():
     by = {sl: (n, k, u) for n, k, sl, u in STUDIO}
     def item(sl):
         if sl == 'ronda':
             return RONDA_CARD
+        if sl == 'allez':
+            return ALLEZ_CARD
         n, k, u = by[sl]
         if sl == 'hairsalon-branding':
             return f'''<a class="small" href="@@/studio/{sl}/"><div class="media"><img src="@@/assets/studio/hairsalon-card-800.webp" srcset="@@/assets/studio/hairsalon-card-800.webp 800w, @@/assets/studio/hairsalon-card-1600.webp 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>{n} {ARROW}</b><span>{k}</span></a>'''
@@ -1315,7 +1320,7 @@ RONDA_CH = [
 ]
 
 
-def ronda_page(nxt):
+def ronda_page(nxt, nxt_override=None):
     def fig(name, alt):
         return f'<div class="cs-wide"><figure class="cs-fig">{rimg(name, alt, 2400, 1500)}</figure></div>'
     figs = {
@@ -1337,7 +1342,7 @@ def ronda_page(nxt):
             ('Platform', 'PWA: iPhone, Android<br>and desktop'), ('Stage', 'Closed beta<br>4 languages')]
     kpis = [('1', 'designer, 0 engineers'), ('100%', 'of the code written by AI'), ('110 / 295', 'imported recipes auto-repaired')]
     kpi_html = ''.join(f'<div class="kpi"><strong>{v}</strong>{l}</div>' for v, l in kpis)
-    nxt_html = (f'<a class="cs-next" href="@@/studio/{nxt["slug"]}/">'
+    nxt_html = nxt_override or (f'<a class="cs-next" href="@@/studio/{nxt["slug"]}/">'
                 f'<span class="media">{pic(nxt["cover"], "", "(max-width: 900px) 100vw, 560px")}</span>'
                 f'<span class="t"><small>Next studio project</small><b>{nxt["title"]}</b><span class="more">Open {ARROW}</span></span></a>')
     page = head('Ronda, turning saved recipes into meals cooked again · Aïda Martínez Espún',
@@ -1362,6 +1367,119 @@ def ronda_page(nxt):
   </nav>
 """
     return page + contact('../../') + foot()
+
+
+# ---------- Allez: a workout app I design and build (hand-written) ----------
+ALLEZ_V = 1
+ALLEZ = dict(slug='allez', title='Allez', alt='Allez on two iPhones on a black and volt background: the Today screen in dark mode and a set being logged in the session player')
+
+
+def aimg(name, alt, w, h, eager=False):
+    srcset = ', '.join(f'@@/assets/allez/{name}-{x}.webp?v={ALLEZ_V} {x}w' for x in (800, 1600, 2400) if x <= w)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img src="@@/assets/allez/{name}-1600.webp?v={ALLEZ_V}" srcset="{srcset}" sizes="(max-width: 1300px) 100vw, 1200px" '
+            f'width="{w}" height="{h}" alt="{alt}" {load}>')
+
+
+ALLEZ_CH = [
+    ('opportunity', 'The opportunity', """
+<p class="cs-statement">People don’t quit training on day one. They quit between sessions.</p>
+<p>Coaching apps are built for the coach: clients, plans, invoices. The person training gets an agenda, a video and a form. At home, with dumbbells, a phone propped on the floor and 30 minutes, <strong>every extra tap is a reason to stop</strong>.</p>
+<blockquote><strong>Job to be done:</strong> when I have 30 minutes and my own gear, I want to know exactly what to do and how much to lift, so I can train without thinking and see it add up.</blockquote>"""),
+    ('journey', 'User journey', """
+<p>I mapped a full block, from receiving the coach’s plan to starting the next one. Motivation drops at three points: <strong>setting up</strong> (a plan typed out of a chat), <strong>logging</strong> (kg typed set after set, a phone timer that stops the music) and <strong>the gap</strong> between check-ins, when progress is invisible.</p>"""),
+    ('strategy', 'Product strategy', """
+<p>A <strong>consistency product, not an exercise library</strong>. <em>Allez</em> is what you shout at someone mid-effort, and the product is one loop:</p>
+<ul class="cs-points">
+<li><b>Plan</b><span>The coach’s plan, a Claude plan or your own, on real weekdays.</span></li>
+<li><b>Train</b><span>One screen per set, last weight pre-filled, rest timed for you.</span></li>
+<li><b>Track</b><span>Steps, runs and sports beside the sessions, in one calendar.</span></li>
+<li><b>Check in</b><span>Weight and photos every two weeks, then the next block.</span></li>
+</ul>
+<p>North-star metric: <strong>planned sessions completed per week</strong>. It’s the one number on the Today screen.</p>"""),
+    ('decisions', 'Key decisions', """
+<h3>Today first, everything else one tap away</h3>
+<p>Each tab answers one question. <strong>Today</strong>: what do I do now and how is my week going. <strong>Progress</strong>: how am I doing over time. <strong>Profile</strong>: my archive. Logging a run, steps, weight or photos is a floating + on Today, never a scroll away.</p>
+<h3>Logging that fits a set, not a form</h3>
+<p>The last weight is already there; steppers move in <strong>single kilos</strong>, because home dumbbells do. One-sided moves run side 1, a 5 s switch, then side 2. The rest timer chimes without pausing your music, and warm-ups flow straight on.</p>
+<h3>The coach stays; the app adapts</h3>
+<p>A coach’s plan is pasted in and becomes days, sections, sets and rests. The next block can be <strong>queued to start on its own</strong>, previewed day by day. For when coaching ends, a rule-based engine proposes the next block from the loads actually lifted. No AI needed at runtime.</p>
+<h3>Less copy, more signal</h3>
+<p>Testing it mid-workout showed that every helper sentence was read once and then ignored. I removed them: <strong>numbers, labels and one action per screen</strong>.</p>"""),
+    ('product', 'The product', """
+<p>Six flows on one board: <strong>plan, train, track and check in</strong> as a loop, with progress and the library around it.</p>"""),
+    ('dark', 'Dark mode', """
+<p>Home gyms and early mornings are dim. Dark mode isn’t an inverted theme: <strong>every tint has its own dark value</strong>, so done, skipped and cardio days stay readable on black.</p>"""),
+    ('identity', 'Brand', """
+<p>The brief was simple: <strong>feel like the gym, not a wellness app</strong>. Two people who work in tech would use it, so it had to feel sharp and fast. An expanded italic wordmark leans forward like a sprint start; the mark is an <em>A</em> shaped like a peak with a step up beside it, progress in one shape.</p>
+<p>One action colour, <strong>Volt</strong>, means “do this” or “done”. Coral is for effort and skipped days, Sky for cardio. The voice is a coach at your shoulder, in Spanish and French: <em>Una serie más. Une série de plus.</em></p>"""),
+    ('ai', 'Built solo with AI', """
+<p class="cs-statement">One designer, no engineers. 100% of the code written by AI, shipped between sets.</p>
+<p>I owned the strategy, UX, brand and every product decision; Claude did the engineering. I worked through <strong>skills</strong>, specialist instructions for each phase:</p>
+<ul>
+<li><strong>UX:</strong> UX designer, design reviewer and copywriter</li>
+<li><strong>Interface:</strong> interface polish, data visualisation and mobile-native PWA guidance</li>
+<li><strong>Engineering:</strong> Next.js and Vercel best practices, Supabase</li>
+<li><strong>QA:</strong> browser testing at phone size, light and dark, before every release</li>
+</ul>
+<p>The loop was tight: <strong>train, notice friction, describe it, ship</strong>. Feedback from a real workout was live minutes later: 120 releases in the first 10 days.</p>"""),
+    ('next', 'What’s next', """
+<p><strong>A native iOS app</strong> so steps and runs come in from Apple Health on their own (a web app can’t read Health), real supersets, and plans friends can build for themselves before opening it to more people.</p>"""),
+]
+
+
+def allez_page(nxt_html):
+    def fig(name, alt, h=1500):
+        return f'<div class="cs-wide"><figure class="cs-fig">{aimg(name, alt, 2400, h)}</figure></div>'
+    figs = {
+        'journey': fig('journey', 'User journey map with seven stages, from getting the coach’s plan to the next training block, showing pains before Allez and the Allez moment at each stage', 1300),
+        'strategy': fig('screens-core', 'Allez on iPhone: the Today screen with the next session, a hip thrust set being logged with the last weight pre-filled, and the rest timer counting down over the session'),
+        'decisions': fig('screens-plan', 'Allez on iPhone: this week’s sessions on real weekdays, a day preview with warm-up and main block, and the routine builder with weekday chips and sections')
+                     + fig('mockup-plan', 'Allez on two iPhones: the calendar of plans with done and skipped days, and the stretch picker filtered by section'),
+        'product': fig('flows', 'Sticky-note board of everything you can do in Allez: plan, train, track, progress, check in and the exercise library, each with its steps', 1580)
+                   + fig('mockup-session', 'Allez on two iPhones: logging a set of hip thrusts and the rest timer between sets')
+                   + fig('screens-progress', 'Allez on iPhone: weekly activity chart, strength progress per exercise with photos, and the check-in with weight and measures'),
+        'dark': fig('screens-dark', 'Allez in dark mode: the Today screen, the session player and the activity chart'),
+        'identity': fig('brand-guide', 'Allez brand guidelines: the A mark and allez wordmark on black and on volt, the app icon down to 16 px, the palette (Volt, Ink, Chalk, Coral, Sky), Archivo Expanded type, and the voice in Spanish and French', 1740)
+                    + fig('identity', 'Allez app icon, launch screen with the italic wordmark, and the Today screen in dark mode'),
+    }
+    body = ''.join(
+        f'<section class="cs-ch" id="{cid}"><h2>{h}</h2><div class="cs-text">{t}</div>{figs.get(cid, "")}</section>'
+        for cid, h, t in ALLEZ_CH)
+    index_html = '<nav class="cs-index" aria-label="In this case study"><p>In this case study</p><ol>' + ''.join(
+        f'<li><a href="#{cid}">{h}</a></li>' for cid, h, _ in ALLEZ_CH) + '</ol></nav>'
+    meta = [('Role', 'Founder and product designer<br>Strategy, UX, brand'), ('Built with', 'AI only: Claude and<br>specialist skills'),
+            ('Platform', 'PWA, iPhone first<br>light and dark'), ('Stage', 'In daily use<br>Spanish and French')]
+    kpis = [('1', 'designer, 0 engineers'), ('120', 'releases in 10 days'), ('885', 'exercises with photos and video')]
+    kpi_html = ''.join(f'<div class="kpi"><strong>{v}</strong>{l}</div>' for v, l in kpis)
+    page = head('Allez, a coach’s plan you can follow with one hand · Aïda Martínez Espún',
+                'Allez: a workout app I took from insight to daily use, with strategy, UX and brand, shipped with AI as my engineering team.',
+                '../../', 'assets/allez/cover-1600.webp') + nav('../../', 'Studio')
+    page += f"""
+<main class="wrap cs" id="main">
+  <section class="cs-hero">
+    <a class="back" href="@@/studio/">{BACK} All studio work</a>
+    {tags(['Built solo with AI', 'PWA · iOS', '2026'])}
+    <h1>Allez: a coach’s plan you can follow with one hand</h1>
+    <p class="lede">A workout app I designed and built <strong>on my own, entirely with AI</strong>, to replace the coaching app I trained with. It turns a plan into sessions you can follow mid-set, and keeps you going between check-ins.</p>
+    {meta_html(meta)}
+    <div class="kpis cs-kpis">{kpi_html}</div>
+  </section>
+  <figure class="cs-cover" style="view-transition-name:cover-allez;aspect-ratio:3/2">{aimg('cover', ALLEZ['alt'], 2400, 1600, eager=True)}</figure>
+  {index_html}
+  <article class="cs-body">{body}</article>
+  <nav class="cs-foot" aria-label="More work">
+    {nxt_html}
+    <a class="btn" href="@@/studio/">All studio work {ARROW}</a>
+  </nav>
+"""
+    return page + contact('../../') + foot()
+
+
+def app_next(slug, title, img_name, folder):
+    return (f'<a class="cs-next" href="@@/studio/{slug}/">'
+            f'<span class="media"><img src="@@/assets/{folder}/{img_name}-800.webp" srcset="@@/assets/{folder}/{img_name}-800.webp 800w, @@/assets/{folder}/{img_name}-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span>'
+            f'<span class="t"><small>Next studio project</small><b>{title}</b><span class="more">Open {ARROW}</span></span></a>')
 
 
 def studio_items():
@@ -1407,7 +1525,9 @@ SI = studio_items()
 for i, p in enumerate(SI):
     nx = SI[(i + 1) % len(SI)]
     write(f'studio/{p["slug"]}/index.html', case_page('designstudio__' + p['slug'], p, '@@/studio/', 'All studio work', nx, f'@@/studio/{nx["slug"]}/', 'studio project'), '../../')
-write('studio/ronda/index.html', ronda_page(SI[0]), '../../')
+write('studio/ronda/index.html', ronda_page(SI[0], app_next('allez', 'Allez', 'card', 'allez')), '../../')
+_n = SI[0]
+write('studio/allez/index.html', allez_page(f'<a class="cs-next" href="@@/studio/{_n["slug"]}/"><span class="media">{pic(_n["cover"], "", "(max-width: 900px) 100vw, 560px")}</span><span class="t"><small>Next studio project</small><b>{_n["title"]}</b><span class="more">Open {ARROW}</span></span></a>'), '../../')
 og_for(FEATURED[0]['cover'], 'home')
 
 
@@ -1425,7 +1545,7 @@ for slug in HIDDEN_STUDIO:
 for p in SI:
     redirect(f'designstudio/{p["slug"]}/index.html', f'studio/{p["slug"]}/')
 redirect('contact/index.html', '#contact')
-ALL = ['', 'work/', 'about/', 'studio/'] + [f'work/{p["slug"]}/' for p in PROJECTS] + [f'studio/{p["slug"]}/' for p in SI] + ['studio/ronda/']
+ALL = ['', 'work/', 'about/', 'studio/'] + [f'work/{p["slug"]}/' for p in PROJECTS] + [f'studio/{p["slug"]}/' for p in SI] + ['studio/ronda/', 'studio/allez/']
 open(f'{ROOT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in ALL) + '</urlset>\n')
 open(f'{ROOT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /_export/\nSitemap: {SITE_URL}sitemap.xml\n')
 # 404: GitHub Pages serves it at any depth, so every link is absolute
