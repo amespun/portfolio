@@ -528,16 +528,33 @@ def home():
   </section>
 
   <section class="section ai-build" aria-labelledby="ai-build-h">
-    <a class="ai-build__card" href="studio/ronda/">
-      <div class="ai-build__text">
-        <span class="ai-build__tag">Side project · built solo with AI</span>
+    <div class="section-head ai-build__head">
+      <div>
+        <span class="ai-build__tag">Side projects · built solo with AI</span>
         <h2 class="h2" id="ai-build-h">Products I build with AI</h2>
-        <p><strong>Ronda</strong>, a recipe app I took from idea to launch on my own: strategy, UX and brand by me, every line of code written with AI. Live and in use.</p>
-        <ul class="ai-build__stats"><li><b>1</b>designer, 0 engineers</li><li><b>4</b>languages</li><li><b>110/295</b>recipes auto-repaired</li></ul>
-        <span class="more-link">Read the case study {ARROW}</span>
+        <p>Live apps I take from idea to launch <strong>on my own</strong>: strategy, UX and brand by me, every line of code written with AI.</p>
       </div>
-      <div class="ai-build__media"><img src="assets/ronda/card-1600.webp?v=10" srcset="assets/ronda/card-800.webp?v=10 800w, assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="1000" alt="Ronda on an iPhone on a kitchen counter, showing the recipe library" loading="lazy" decoding="async"></div>
-    </a>
+    </div>
+    <div class="ai-build__grid">
+      <a class="ai-build__card" href="studio/ronda/">
+        <div class="ai-build__media"><img src="assets/ronda/card-1600.webp?v=10" srcset="assets/ronda/card-800.webp?v=10 800w, assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Ronda on an iPhone on a kitchen counter, showing the recipe library" loading="lazy" decoding="async"></div>
+        <div class="ai-build__text">
+          <b class="ai-build__name">Ronda <span>Recipe app</span></b>
+          <p>Turns saved recipes into meals cooked again.</p>
+          <ul class="ai-build__stats"><li><b>4</b>languages</li><li><b>110/295</b>recipes auto-repaired</li></ul>
+          <span class="more-link">Read the case study {ARROW}</span>
+        </div>
+      </a>
+      <a class="ai-build__card ai-build__card--allez" href="studio/allez/">
+        <div class="ai-build__media"><img src="assets/allez/card-1600.webp?v=1" srcset="assets/allez/card-800.webp?v=1 800w, assets/allez/card-1600.webp?v=1 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Allez on two iPhones: the Today screen and a set being logged" loading="lazy" decoding="async"></div>
+        <div class="ai-build__text">
+          <b class="ai-build__name">Allez <span>Workout app</span></b>
+          <p>A coach’s plan you can follow with one hand.</p>
+          <ul class="ai-build__stats"><li><b>120</b>releases in 10 days</li><li><b>885</b>exercises</li></ul>
+          <span class="more-link">Read the case study {ARROW}</span>
+        </div>
+      </a>
+    </div>
   </section>
 
   <section class="band lav h-bring" aria-labelledby="h-bring-h">

@@ -886,3 +886,15 @@ html{overflow-x:clip}
 .ow-grid figure:nth-child(5){transform:rotate(-2deg)}
 @media (max-width:900px){.ow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ow-grid figure:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
 @media (hover:hover){.ow-grid figure:nth-child(n):hover{transform:rotate(0) scale(1.06)}}
+
+/* Products I build with AI: two app cards side by side */
+.ai-build__head .h2{margin-top:0}.ai-build__head p{color:var(--ink-2);max-width:56ch;margin-top:12px}
+.ai-build__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.ai-build__grid .ai-build__card{grid-template-columns:1fr;gap:20px;align-items:start;padding:clamp(16px,2vw,22px)}
+.ai-build__grid .ai-build__media{order:-1}
+.ai-build__card--allez{background:#eef3dc}
+.ai-build__name{display:block;font-family:var(--display);font-size:1.5rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.ai-build__name span{font-family:var(--body);font-size:14px;font-weight:500;color:var(--ink-2);margin-left:8px;letter-spacing:0}
+.ai-build__grid .ai-build__text p{margin-top:6px}
+.ai-build__grid .ai-build__stats{margin:16px 0 18px}
+@media (max-width:900px){.ai-build__grid{grid-template-columns:1fr}}
