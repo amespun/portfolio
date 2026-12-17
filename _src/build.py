@@ -546,7 +546,7 @@ def home():
         </div>
       </a>
       <a class="ai-build__card ai-build__card--allez" href="studio/allez/">
-        <div class="ai-build__media"><img src="assets/allez/card-1600.webp?v=1" srcset="assets/allez/card-800.webp?v=1 800w, assets/allez/card-1600.webp?v=1 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Allez on two iPhones: the Today screen and a set being logged" loading="lazy" decoding="async"></div>
+        <div class="ai-build__media"><img src="assets/allez/card-1600.webp?v=2" srcset="assets/allez/card-800.webp?v=2 800w, assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 900px) 100vw, 600px" width="1600" height="1000" alt="Allez on two iPhones: the Today screen and a set being logged" loading="lazy" decoding="async"></div>
         <div class="ai-build__text">
           <b class="ai-build__name">Allez <span>Workout app</span></b>
           <p>A coach’s plan you can follow with one hand.</p>
@@ -695,7 +695,7 @@ STUDIO_GROUPS = [
 RONDA_CARD = f'''<a class="small" href="@@/studio/ronda/"><div class="media"><img src="@@/assets/ronda/card-800.webp?v=10" srcset="@@/assets/ronda/card-800.webp?v=10 800w, @@/assets/ronda/card-1600.webp?v=10 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Ronda recipe app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
-ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=1" srcset="@@/assets/allez/card-800.webp?v=1 800w, @@/assets/allez/card-1600.webp?v=1 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
+ALLEZ_CARD = f'''<a class="small" href="@@/studio/allez/"><div class="media"><img src="@@/assets/allez/card-800.webp?v=2" srcset="@@/assets/allez/card-800.webp?v=2 800w, @@/assets/allez/card-1600.webp?v=2 1600w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div><b>Allez workout app {ARROW}</b><span>Designed and built solo, entirely with AI</span></a>'''
 
 
 def studio():
@@ -1387,7 +1387,7 @@ def ronda_page(nxt, nxt_override=None):
 
 
 # ---------- Allez: a workout app I design and build (hand-written) ----------
-ALLEZ_V = 1
+ALLEZ_V = 2
 ALLEZ = dict(slug='allez', title='Allez', alt='Allez on two iPhones on a black and volt background: the Today screen in dark mode and a set being logged in the session player')
 
 
@@ -1429,7 +1429,7 @@ ALLEZ_CH = [
 <p>Home gyms and early mornings are dim. Dark mode isn’t an inverted theme: <strong>every tint has its own dark value</strong>, so done, skipped and cardio days stay readable on black.</p>"""),
     ('identity', 'Brand', """
 <p>The brief was simple: <strong>feel like the gym, not a wellness app</strong>. Two people who work in tech would use it, so it had to feel sharp and fast. An expanded italic wordmark leans forward like a sprint start; the mark is an <em>A</em> shaped like a peak with a step up beside it, progress in one shape.</p>
-<p>One action colour, <strong>Volt</strong>, means “do this” or “done”. Coral is for effort and skipped days, Sky for cardio. The voice is a coach at your shoulder, in Spanish and French: <em>Una serie más. Une série de plus.</em></p>"""),
+<p>One action colour, <strong>Volt</strong>, means “do this” or “done”. Coral is for effort and skipped days, Sky for cardio. The voice is a coach at your shoulder, in English, Spanish and French: <em>One more set. Una serie más. Une série de plus.</em></p>"""),
     ('ai', 'Built solo with AI', """
 <p class="cs-statement">One designer, no engineers. 100% of the code written by AI, shipped between sets.</p>
 <p>I owned the strategy, UX, brand and every product decision; Claude did the engineering. I worked through <strong>skills</strong>, specialist instructions for each phase:</p>
@@ -1466,7 +1466,7 @@ def allez_page(nxt_html):
     index_html = '<nav class="cs-index" aria-label="In this case study"><p>In this case study</p><ol>' + ''.join(
         f'<li><a href="#{cid}">{h}</a></li>' for cid, h, _ in ALLEZ_CH) + '</ol></nav>'
     meta = [('Role', 'Founder and product designer<br>Strategy, UX, brand'), ('Built with', 'AI only: Claude and<br>specialist skills'),
-            ('Platform', 'PWA, iPhone first<br>light and dark'), ('Stage', 'In daily use<br>Spanish and French')]
+            ('Platform', 'PWA, iPhone first<br>light and dark'), ('Stage', 'In daily use<br>English, Spanish, French')]
     kpis = [('1', 'designer, 0 engineers'), ('120', 'releases in 10 days'), ('885', 'exercises with photos and video')]
     kpi_html = ''.join(f'<div class="kpi"><strong>{v}</strong>{l}</div>' for v, l in kpis)
     page = head('Allez, a coach’s plan you can follow with one hand · Aïda Martínez Espún',
