@@ -505,7 +505,7 @@ def home():
       <p class="lede">Senior Product Designer with <strong>{P_YRS}+ years</strong> across <strong>SaaS, marketplaces, green tech and AI products</strong>, from discovery to <strong>measurable results</strong>, with <strong>AI in my everyday workflow</strong>.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#work">View selected work {ARROW_DOWN}</a>
-        <button class="btn secondary" type="button" data-copy>{COPY_ICON}{labels("Copy email")}</button>
+        <a class="btn secondary" href="#ai-build">Apps I build with AI {ARROW_DOWN}</a>
       </div>
     </div>
     <div class="art">{pic(DEVICES, "Product screens from recent projects", "(max-width: 900px) 100vw, 520px", eager=True, w=1500, h=1060)}</div>
@@ -527,7 +527,7 @@ def home():
     <div class="grid featured">{card(FEATURED[0], lead=True)}{card(FEATURED[1], lead=True)}</div>
   </section>
 
-  <section class="section ai-build" aria-labelledby="ai-build-h">
+  <section class="section ai-build" id="ai-build" aria-labelledby="ai-build-h">
     <div class="section-head ai-build__head">
       <div>
         <span class="ai-build__tag">Side projects · built solo with AI</span>
